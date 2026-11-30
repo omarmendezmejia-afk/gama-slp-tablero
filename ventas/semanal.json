@@ -73,5 +73,14 @@
    "ventas": 316855.17,
    "cobrado": 275003.04
   }
- ]
+ ],
+ "cierres_preliminares": {
+  "queretaro": [
+   "2026-11"
+  ],
+  "san_luis": [
+   "2026-11"
+  ]
+ },
+ "_nota_cierres": "Meses que se dan por cerrados con su último corte semanal mientras no se carga el cierre definitivo en Supabase (resumen_historico_mensual)."
 }

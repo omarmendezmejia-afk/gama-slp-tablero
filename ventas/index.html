@@ -220,7 +220,21 @@ async function loadData(){
   ['queretaro','san_luis'].forEach(bu=>{
     SEMANAL[bu] = ((semanal && semanal[bu]) || []).map(c=>({...c, anio:Number(c.anio), mes:Number(c.mes), ventas:Number(c.ventas)||0, cobrado:Number(c.cobrado)||0}))
       .sort((x,y)=>x.corte.localeCompare(y.corte));
+    // Meses que se dan por cerrados con el último corte semanal mientras no llega el cierre definitivo
+    ((semanal && semanal.cierres_preliminares && semanal.cierres_preliminares[bu]) || []).forEach(ym=>{
+      const [a, m] = ym.split('-').map(Number);
+      const cs = SEMANAL[bu].filter(c=>c.anio===a && c.mes===m);
+      if (!cs.length || cerrado(bu, a, m)) return;
+      const c = cs[cs.length-1];
+      HIST[bu].push({ anio:a, mes:m, ventas:c.ventas, cobrado_total:c.cobrado, cobrado_mes:null, recupero_ant:null, cxc:null,
+        ordenes:null, clientes:null, contado:null, credito:null, preliminar:true, corte:c.corte });
+    });
+    HIST[bu].sort((x,y)=>key(x.anio,x.mes)-key(y.anio,y.mes));
   });
+}
+function notaPreliminar(bu){
+  const p = HIST[bu].filter(r=>r.preliminar);
+  return p.length ? `<div class="card" style="background:#FFFBEB;border-color:#FDE68A;font-size:12px;line-height:1.5">${p.map(r=>`<b>${MES_LARGO[r.mes]} ${r.anio}</b> está cerrado de forma preliminar con el reporte semanal del ${fechaCorta(r.corte)}`).join('; ')}. Se reemplaza solo cuando se cargue el cierre definitivo.${bu==='queretaro'?' En QRO el cobrado preliminar es solo lo pagado de las ventas del mes (sin recuperación de meses anteriores).':''}</div>` : '';
 }
 function cerrado(bu, a, m){ return HIST[bu].find(r=>r.anio===a && r.mes===m) || null; }
 // Mes en curso = el del último corte semanal que todavía no tiene cierre definitivo
@@ -343,7 +357,8 @@ function renderAnalisis(){
   const cobradoAcum = h.reduce((a,r)=>a+(r.cobrado_total||0),0);
   const promMensual = ventasAcum / h.length;
   const efCob = ult.ventas ? ult.cobrado_total/ult.ventas*100 : null;
-  const dso = ult.ventas ? ult.cxc/ult.ventas*30 : null;
+  const hc = h.filter(r=>r.cxc != null), ultC = hc[hc.length-1], prevC = hc[hc.length-2];
+  const dso = ultC && ultC.ventas ? ultC.cxc/ultC.ventas*30 : null;
   const cxcTot = CXC[bu].reduce((a,r)=>a+r.saldo,0);
   const vencido = CXC[bu].filter(r=>r.dias>60).reduce((a,r)=>a+r.saldo,0);
 
@@ -352,7 +367,7 @@ function renderAnalisis(){
   const crecs = h.slice(1).map((r,i)=>crec(r.ventas, h[i].ventas)).filter(x=>x!=null);
   const crecUlt6 = h.length >= 7 ? (Math.pow(ult.ventas/h[h.length-7].ventas, 1/6)-1)*100 : null;
 
-  body.innerHTML = `
+  body.innerHTML = notaPreliminar(bu) + `
     <div class="sec-title">Ventas — crecimiento mes a mes</div>
     <div class="kpi-grid">
       <div class="kpi" style="--accent:${C.azul}"><div class="kpi-label">Ventas ${MES_LARGO[ult.mes]}</div><div class="kpi-val">${fmt(ult.ventas)}</div>
@@ -392,8 +407,8 @@ function renderAnalisis(){
 
     <div class="sec-title">Cuentas por cobrar</div>
     <div class="kpi-grid">
-      <div class="kpi" style="--accent:${C.rojo}"><div class="kpi-label">CxC al cierre ${MES_LARGO[ult.mes]}</div><div class="kpi-val">${fmt(ult.cxc)}</div>
-        <div class="kpi-sub"><span class="${crec(ult.cxc,prev?.cxc)<=0?'pos':'neg'}">${pct(crec(ult.cxc,prev?.cxc))}</span> vs ${MES_LARGO[prev?.mes]||'—'}</div></div>
+      <div class="kpi" style="--accent:${C.rojo}"><div class="kpi-label">CxC al cierre ${MES_LARGO[ultC?.mes]||''}</div><div class="kpi-val">${fmt(ultC?.cxc)}</div>
+        <div class="kpi-sub"><span class="${crec(ultC?.cxc,prevC?.cxc)<=0?'pos':'neg'}">${pct(crec(ultC?.cxc,prevC?.cxc))}</span> vs ${MES_LARGO[prevC?.mes]||'—'}</div></div>
       <div class="kpi" style="--accent:${C.naranja}"><div class="kpi-label">Días de cartera</div><div class="kpi-val">${dso==null?'—':Math.round(dso)+' días'}</div>
         <div class="kpi-sub">CxC ÷ ventas del mes × 30</div></div>
       <div class="kpi" style="--accent:${C.morado}"><div class="kpi-label">Cuentas abiertas</div><div class="kpi-val">${CXC[bu].length}</div>
@@ -474,7 +489,7 @@ function renderMetas(){
   const sig = filas[0];
   const compartida = !!METAS_DB;
 
-  body.innerHTML = `
+  body.innerHTML = notaPreliminar(bu) + `
     <div class="kpi-grid">
       <div class="kpi" style="--accent:${C.teal}"><div class="kpi-label">Meta ${MES_LARGO[sig.mes]} ${sig.anio}</div><div class="kpi-val">${fmt(sig.meta)}</div>
         <div class="kpi-sub">${pct((sig.meta/ult.ventas-1)*100)} vs ${MES_LARGO[ult.mes]} (${fmt(ult.ventas)})</div></div>
@@ -561,19 +576,51 @@ function renderMetas(){
   };
 }
 
-let mesCumpl = {};
+// Vista de la pestaña: 'actual' (mes en curso), 'historico' (lista de meses cerrados) o la clave de un mes cerrado
+let vistaCumpl = {};
+function mesActual(bu){
+  const cur = enCurso(bu);
+  if (cur) return [cur.anio, cur.mes];
+  const u = HIST[bu][HIST[bu].length-1];
+  return u ? nextMonth(u.anio, u.mes) : null;
+}
 function renderCumpl(){
   const bu = state.bu, cortes = SEMANAL[bu];
   const body = document.getElementById('tabBody');
-  const meses = [...new Set(cortes.map(c=>key(c.anio,c.mes)))].sort((a,b)=>b-a);
-  const cur = enCurso(bu);
-  if (!meses.length){
-    body.innerHTML = `<div class="card"><div class="loading">Todavía no hay cortes semanales. Se agregan solos cada viernes al hacer el reporte semanal.</div></div>`;
-    return;
+  const act = mesActual(bu);
+  const kAct = act ? key(act[0], act[1]) : null;
+  const historicos = [...new Set(cortes.map(c=>key(c.anio,c.mes)))].filter(k=>k!==kAct && cerrado(bu, Math.floor(k/100), k%100)).sort((a,b)=>b-a);
+  const vista = vistaCumpl[bu] || 'actual';
+  const nav = `<div class="tabbar" style="margin-bottom:12px">
+    ${act ? `<button class="tab-btn ${vista==='actual'?'active':''}" data-v="actual">${MES_LARGO[act[1]]} ${act[0]} · en curso</button>` : ''}
+    <button class="tab-btn ${vista!=='actual'?'active':''}" data-v="historico">📁 Histórico${historicos.length?' ('+historicos.length+')':''}</button></div>`;
+  const wire = ()=> body.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ const v = b.dataset.v; vistaCumpl[bu] = /^\d+$/.test(v) ? Number(v) : v; renderCumpl(); });
+
+  if (vista === 'historico'){
+    body.innerHTML = nav + `<div class="card"><h3>Meses cerrados</h3>${historicos.length ? `<div class="table-scroll"><table>
+      <thead><tr><th>Mes</th><th class="r">Meta</th><th class="r">Vendido al cierre</th><th class="r">Cumplimiento</th><th>Cierre</th><th></th></tr></thead>
+      <tbody>${historicos.map(k=>{ const a=Math.floor(k/100), m=k%100, c=cerrado(bu,a,m), mt=metaDe(bu,a,m), cu = mt ? c.ventas/mt.valor*100 : null;
+        return `<tr><td class="b">${MES_LARGO[m]} ${a}</td><td class="r">${fmt(mt?.valor)}${mt && mt.fuente==='sugerida'?' <span class="badge b-info">sugerida</span>':''}</td><td class="r b">${fmt(c.ventas)}</td>
+          <td class="r">${cu==null?'—':`<span class="badge ${cu>=100?'b-ok':cu>=90?'b-warn':'b-bad'}">${cu.toFixed(0)}%</span>`}</td>
+          <td>${c.preliminar?'Preliminar ('+fechaCorta(c.corte)+')':'Definitivo'}</td><td><button class="btn" data-v="${k}">Ver detalle</button></td></tr>`; }).join('')}</tbody></table></div>`
+      : '<div class="loading">Todavía no hay meses cerrados con cortes semanales.</div>'}</div>`;
+    wire(); return;
   }
-  const sel = meses.includes(mesCumpl[bu]) ? mesCumpl[bu] : meses[0];
+  const sel = vista === 'actual' ? kAct : vista;
   const a = Math.floor(sel/100), m = sel % 100;
   const cs = cortes.filter(c=>c.anio===a && c.mes===m);
+  if (!cs.length){
+    const mt = metaDe(bu, a, m);
+    const ini = bu === 'queretaro' ? new Date(a, m-2, 25) : new Date(a, m-1, 1);
+    const vie = new Date(ini); while (vie.getDay() !== 5) vie.setDate(vie.getDate()+1);
+    body.innerHTML = nav + `<div class="kpi-grid">
+      <div class="kpi" style="--accent:${C.teal}"><div class="kpi-label">Meta ${MES_LARGO[m]} ${a}</div><div class="kpi-val">${fmt(mt?.valor)}</div>
+        <div class="kpi-sub">${mt ? (mt.fuente==='sugerida' ? 'Meta sugerida por tendencia' : 'Meta fijada') : 'Sin meta'}</div></div>
+      <div class="kpi" style="--accent:${C.azul}"><div class="kpi-label">Vendido</div><div class="kpi-val">$0</div><div class="kpi-sub">Aún no hay cortes de este mes</div></div>
+      <div class="kpi" style="--accent:${C.naranja}"><div class="kpi-label">Primer corte</div><div class="kpi-val">Vie ${vie.getDate()} ${MES[vie.getMonth()+1].toLowerCase()}</div><div class="kpi-sub">Con el reporte semanal${bu==='queretaro'?' (mes comercial desde el 25 de '+MES_LARGO[ini.getMonth()+1].toLowerCase()+')':''}</div></div>
+    </div><div class="card"><div class="loading">El avance contra la meta aparece aquí con el primer corte semanal del mes. Los meses anteriores están en 📁 Histórico.</div></div>`;
+    wire(); return;
+  }
   const ult = cs[cs.length-1], av = avance(bu, ult);
   const meta = metaDe(bu, a, m);
   const metaV = meta ? meta.valor : null;
@@ -587,7 +634,7 @@ function renderCumpl(){
   const nombreMes = `${MES_LARGO[m]} ${a}`;
 
   body.innerHTML = `
-    <div class="tabbar" style="margin-bottom:12px">${meses.map(k=>`<button class="tab-btn ${k===sel?'active':''}" data-mes="${k}">${MES_LARGO[k%100]} ${Math.floor(k/100)}${cur && k===key(cur.anio,cur.mes)?' · en curso':''}</button>`).join('')}</div>
+    ${nav}${vista !== 'actual' ? `<div style="margin-bottom:10px"><button class="btn" data-v="historico">← Volver al histórico</button></div>` : ''}
     <div class="kpi-grid">
       <div class="kpi" style="--accent:${C.teal}"><div class="kpi-label">Meta ${nombreMes}</div><div class="kpi-val">${fmt(metaV)}</div>
         <div class="kpi-sub">${meta ? (meta.fuente==='sugerida' ? 'Meta sugerida (no se fijó una)' : 'Meta fijada') : 'Sin meta'}</div></div>
@@ -595,7 +642,7 @@ function renderCumpl(){
         <div class="kpi-sub">Cobrado: ${fmt(ult.cobrado)}</div></div>
       <div class="kpi" style="--accent:${cumpl!=null && cumpl>=esperado?C.verde:C.rojo}"><div class="kpi-label">Cumplimiento</div><div class="kpi-val">${cumpl==null?'—':cumpl.toFixed(0)+'%'}</div>
         <div class="kpi-sub">Esperado a esta fecha: ${esperado.toFixed(0)}% (día ${av.dias} de ${av.total}) ${estado?`<span class="badge ${estado[0]}">${estado[1]}</span>`:''}</div></div>
-      ${cierre ? `<div class="kpi" style="--accent:${C.morado}"><div class="kpi-label">Cierre definitivo</div><div class="kpi-val">${fmt(cierre.ventas)}</div>
+      ${cierre ? `<div class="kpi" style="--accent:${C.morado}"><div class="kpi-label">${cierre.preliminar ? 'Cierre preliminar' : 'Cierre definitivo'}</div><div class="kpi-val">${fmt(cierre.ventas)}</div>
         <div class="kpi-sub">${metaV ? 'Cumplimiento final: <b>' + (cierre.ventas/metaV*100).toFixed(0) + '%</b>' : ''}</div></div>`
       : `<div class="kpi" style="--accent:${C.naranja}"><div class="kpi-label">Proyección al cierre</div><div class="kpi-val">${fmt(av.ritmo)}</div>
         <div class="kpi-sub">Al ritmo actual${proyCumpl!=null?' llegaría al ' + proyCumpl.toFixed(0) + '% de la meta':''}</div></div>`}
@@ -621,11 +668,11 @@ function renderCumpl(){
       <tbody>${cs.map((c,i)=>{ const v = avance(bu,c), cu = metaV ? c.ventas/metaV*100 : null, e = v.frac*100;
         const st = cu==null ? '' : cu>=e ? '<span class="badge b-ok">Adelantado</span>' : cu>=e*0.9 ? '<span class="badge b-warn">Ligeramente atrasado</span>' : '<span class="badge b-bad">Atrasado</span>';
         return `<tr><td class="b">${fechaCorta(c.corte)}</td><td class="r b">${fmt(c.ventas)}</td><td class="r">${fmt(c.ventas - (i?cs[i-1].ventas:0))}</td><td class="r">${fmt(c.cobrado)}</td><td class="r">${cu==null?'—':cu.toFixed(0)+'%'}</td><td class="r">${e.toFixed(0)}%</td><td>${st}</td></tr>`; }).join('')}
-      ${cierre ? `<tr><td class="b">Cierre</td><td class="r b">${fmt(cierre.ventas)}</td><td class="r">${fmt(cierre.ventas - ult.ventas)}</td><td class="r">${fmt(cierre.cobrado_total)}</td><td class="r">${metaV?(cierre.ventas/metaV*100).toFixed(0)+'%':'—'}</td><td class="r">100%</td><td>${metaV ? (cierre.ventas>=metaV?'<span class="badge b-ok">Meta cumplida</span>':'<span class="badge b-bad">No se llegó</span>') : ''}</td></tr>` : ''}
+      ${cierre ? `<tr><td class="b">${cierre.preliminar ? 'Cierre preliminar' : 'Cierre'}</td><td class="r b">${fmt(cierre.ventas)}</td><td class="r">${fmt(cierre.ventas - ult.ventas)}</td><td class="r">${fmt(cierre.cobrado_total)}</td><td class="r">${metaV?(cierre.ventas/metaV*100).toFixed(0)+'%':'—'}</td><td class="r">100%</td><td>${metaV ? (cierre.ventas>=metaV?'<span class="badge b-ok">Meta cumplida</span>':'<span class="badge b-bad">No se llegó</span>') : ''}</td></tr>` : ''}
       </tbody></table></div>
       <div class="note">Los cortes salen del reporte semanal de cada viernes${bu==='queretaro'?' (ventas de los Excel de servicios y sanitarios)':' (Excel CONTROL FINANCIERO GAMA SLP)'}; el cierre definitivo sale del Tablero Cierre. Para cambiar la meta, ve a la pestaña Metas y pronóstico.</div></div>`;
 
-  body.querySelectorAll('[data-mes]').forEach(b=>b.onclick=()=>{ mesCumpl[bu] = Number(b.dataset.mes); renderCumpl(); });
+  wire();
 
   const pts = [{c:{corte:null, ventas:0}, v:{frac:0}, l:'Inicio'}, ...cs.map(c=>({c, v:avance(bu,c), l:fechaCorta(c.corte)}))];
   if (cierre) pts.push({c:{corte:null, ventas:cierre.ventas}, v:{frac:1}, l:'Cierre'});
