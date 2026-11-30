@@ -612,7 +612,8 @@ function renderCumpl(){
   if (!cs.length){
     const mt = metaDe(bu, a, m);
     const ini = bu === 'queretaro' ? new Date(a, m-2, 25) : new Date(a, m-1, 1);
-    const vie = new Date(ini); while (vie.getDay() !== 5) vie.setDate(vie.getDate()+1);
+    const hoy = new Date(); hoy.setHours(0,0,0,0);
+    const vie = new Date(Math.max(ini, hoy)); while (vie.getDay() !== 5) vie.setDate(vie.getDate()+1);
     body.innerHTML = nav + `<div class="kpi-grid">
       <div class="kpi" style="--accent:${C.teal}"><div class="kpi-label">Meta ${MES_LARGO[m]} ${a}</div><div class="kpi-val">${fmt(mt?.valor)}</div>
         <div class="kpi-sub">${mt ? (mt.fuente==='sugerida' ? 'Meta sugerida por tendencia' : 'Meta fijada') : 'Sin meta'}</div></div>
