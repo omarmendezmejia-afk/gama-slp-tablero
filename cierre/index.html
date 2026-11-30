@@ -643,6 +643,9 @@ function render(){
   }
 
   const utilidadFlujo = (row.cobrado_total!=null && row.egresos_total!=null) ? (row.cobrado_total - row.egresos_total) : null;
+  // Ticket promedio = ventas ÷ órdenes; en combinado solo si ambas sucursales traen # de órdenes
+  const ordOk = row.ordenes_count > 0 && (state.bu !== 'combinado' || ((RESUMEN.queretaro[state.mes]?.ordenes_count||0) > 0 && (RESUMEN.san_luis[state.mes]?.ordenes_count||0) > 0));
+  const ticketProm = (ordOk && row.ventas) ? row.ventas / row.ordenes_count : null;
   const utilidadOperativa = (row.ventas!=null && row.egresos_total!=null) ? (row.ventas - row.egresos_total) : null;
 
   html += `<div class="kpi-grid">
@@ -652,6 +655,7 @@ function render(){
     <div class="kpi" style="--accent:${(utilidadFlujo??0)>=0?C.verde:C.rojo}"><div class="kpi-label">Utilidad / Flujo</div><div class="kpi-val" style="color:${(utilidadFlujo??0)>=0?'var(--verde)':'var(--rojo)'}">${fmt(utilidadFlujo)}</div><div class="kpi-sub">Cobrado − Egresos</div></div>
     <div class="kpi" style="--accent:${(utilidadOperativa??0)>=0?C.verde:C.rojo}"><div class="kpi-label">Utilidad Operativa</div><div class="kpi-val" style="color:${(utilidadOperativa??0)>=0?'var(--verde)':'var(--rojo)'}">${fmt(utilidadOperativa)}</div><div class="kpi-sub">Ventas − Egresos</div></div>
     <div class="kpi" style="--accent:${C.teal}"><div class="kpi-label">Margen</div><div class="kpi-val">${Number(row.margen||0).toFixed(1)}%</div><div class="kpi-sub">(Ventas − Egresos)/Ventas</div></div>
+    <div class="kpi" style="--accent:${C.azul}"><div class="kpi-label">Ticket Promedio</div><div class="kpi-val">${ticketProm==null?'—':fmt(ticketProm)}</div><div class="kpi-sub">${ticketProm==null?'Falta # de órdenes':'Ventas ÷ '+row.ordenes_count+' órdenes'}</div></div>
     <div class="kpi" style="--accent:${C.morado}"><div class="kpi-label">CXC Arrastre</div><div class="kpi-val">${fmt(row.cxc_saldo)}</div><div class="kpi-sub">Cartera por cobrar</div></div>
   </div>`;
 
