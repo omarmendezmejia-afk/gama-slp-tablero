@@ -57,6 +57,7 @@
   .mes-btn.mes-septiembre.active { background: var(--rojo);   color:#fff; border-color:var(--rojo); }
   .mes-btn.mes-octubre.active { background: var(--naranja); color:#fff; border-color:var(--naranja); }
 .mes-btn.mes-noviembre.active { background: var(--naranja); color:#fff; border-color:var(--naranja); }
+.mes-btn.mes-diciembre.active { background: var(--naranja); color:#fff; border-color:var(--naranja); }
   .mes-periodo { margin-left:auto; font-size:12px; color:var(--sub); font-weight:600;
     background:var(--gris); padding:5px 14px; border-radius:12px; }
 
@@ -193,8 +194,8 @@
     <h2>Servicios de Saneamiento &amp; Soluciones Ambientales · San Luis Potosí</h2>
   </div>
   <div class="fecha">
-    <div class="badge" id="headerBadge">MAR – NOV 2026</div>
-    <div>Período: Marzo – Noviembre 2026</div>
+    <div class="badge" id="headerBadge">MAR – DIC 2026</div>
+    <div>Período: Marzo – Diciembre 2026</div>
   </div>
 </div>
 
@@ -210,24 +211,25 @@
   <button class="mes-btn mes-septiembre" data-mes="septiembre" onclick="setMes('septiembre')">Septiembre</button>
   <button class="mes-btn mes-octubre" data-mes="octubre" onclick="setMes('octubre')">Octubre</button>
   <button class="mes-btn mes-noviembre" data-mes="noviembre" onclick="setMes('noviembre')">Noviembre</button>
-  <span class="mes-periodo" id="mesPeriodo">Acumulado Mar – Nov 2026</span>
+  <button class="mes-btn mes-diciembre" data-mes="diciembre" onclick="setMes('diciembre')">Diciembre</button>
+  <span class="mes-periodo" id="mesPeriodo">Acumulado Mar – Dic 2026</span>
 </div>
 
 <div class="page">
 
-  <div class="section-title" id="kpiTitle">Indicadores Clave — Acumulado Mar–Nov 2026</div>
+  <div class="section-title" id="kpiTitle">Indicadores Clave — Acumulado Mar–Dic 2026</div>
   <div class="kpi-grid">
     <div class="kpi verde">
       <div class="kpi-label">Ventas Totales</div>
       <div class="kpi-value verde" id="kVentas">$1,427,802</div>
       <div class="kpi-sub" id="kVentasSub">250 órdenes · 92 clientes</div>
-      <span class="kpi-badge up" id="kVentasBadge">Acumulado Mar–Nov 2026</span>
+      <span class="kpi-badge up" id="kVentasBadge">Acumulado Mar–Dic 2026</span>
     </div>
     <div class="kpi azul">
       <div class="kpi-label">Cobrado / Recuperado</div>
       <div class="kpi-value azul" id="kCobrado">$970,398</div>
       <div class="kpi-sub" id="kCobradoSub">Flujo recibido en el periodo</div>
-      <span class="kpi-badge warn" id="kCobradoBadge">$207,236 en cartera activa</span>
+      <span class="kpi-badge warn" id="kCobradoBadge">$266,672 en cartera activa</span>
     </div>
     <div class="kpi rojo" style="display:none" data-oculto="utilidad operativa oculta por ahora (Omar 7-nov)">
       <div class="kpi-label">Utilidad Operativa</div>
@@ -239,7 +241,7 @@
       <div class="kpi-label">Egresos Totales</div>
       <div class="kpi-value naranja" id="kEgresos">$949,419</div>
       <div class="kpi-sub" id="kEgresosSub">Gastos y costos del período</div>
-      <span class="kpi-badge warn" id="kEgresosBadge">Acumulado 9 meses</span>
+      <span class="kpi-badge warn" id="kEgresosBadge">Acumulado 10 meses</span>
     </div>
     <div class="kpi cian">
       <div class="kpi-label">Utilidad Neta</div>
@@ -253,11 +255,11 @@
     <div class="stat-item">
       <div class="stat-label">Órdenes</div>
       <div class="stat-value" id="sOrdenes">281</div>
-      <div class="stat-sub" id="sOrdenesSub">Acumulado Mar–Nov 2026</div>
+      <div class="stat-sub" id="sOrdenesSub">Acumulado Mar–Dic 2026</div>
     </div>
     <div class="stat-item">
       <div class="stat-label">Clientes Únicos</div>
-      <div class="stat-value" id="sClientes">112</div>
+      <div class="stat-value" id="sClientes">117</div>
       <div class="stat-sub" id="sClientesSub">Cartera activa</div>
     </div>
     <div class="stat-item">
@@ -340,21 +342,27 @@
       <div class="growth-item">
         <div class="growth-mes">Noviembre</div>
         <div class="growth-val">$316,855</div>
+        <div class="growth-pct down">▼ 11.4%</div>
+        <div class="growth-note">52 órdenes, 37 clientes</div>
+      </div>
+      <div class="growth-item">
+        <div class="growth-mes">Diciembre</div>
+        <div class="growth-val">$217,050</div>
         <div class="growth-pct base">En curso</div>
-        <div class="growth-note">52 órdenes, 37 clientes — mes en curso (al 26-nov)</div>
+        <div class="growth-note">16 órdenes, 16 clientes — mes en curso (al 11-dic)</div>
       </div>
       <div class="growth-item proy">
-        <div class="growth-mes">Proyección Nov.</div>
-        <div class="growth-val">$284,400</div>
+        <div class="growth-mes">Proyección Dic.</div>
+        <div class="growth-val">$313,652</div>
         <div class="growth-pct base">Estimado</div>
       </div>
     </div>
     <div class="proyeccion-box">
       <div>
-        <div class="proyeccion-label">📊 Proyección Noviembre 2026</div>
-        <div class="proyeccion-val">$284,400</div>
+        <div class="proyeccion-label">📊 Proyección Diciembre 2026</div>
+        <div class="proyeccion-val">$313,652</div>
       </div>
-      <div class="proyeccion-desc">Promedio de agosto, septiembre y octubre (los tres meses más recientes, ya completos): $229,100, $266,300 y $357,800. Noviembre lleva $316,855 al 26 de noviembre (mes en curso), 11% por arriba de la proyección. La prioridad sigue siendo la cobranza de la cartera activa ($207,236); la liquidez bancaria total es de $62,244, positiva y sin saldo bancario nuevo capturado.</div>
+      <div class="proyeccion-desc">Promedio de septiembre, octubre y noviembre (los tres meses más recientes, ya completos): $266,300, $357,800 y $316,855. Diciembre lleva $217,050 al 11 de diciembre (mes en curso), 31% por debajo de la proyección. La prioridad sigue siendo la cobranza de la cartera activa ($266,672); la liquidez bancaria total es de $62,244, positiva y sin saldo bancario nuevo capturado.</div>
     </div>
   </div>
 
@@ -388,7 +396,7 @@
       <div style="border-top:1px solid var(--borde); padding-top:14px">
         <div class="kpi-label" style="margin-bottom:6px">LIQUIDEZ TOTAL DISPONIBLE</div>
         <div style="font-size:28px; font-weight:800; color:var(--verde)">$49,260</div>
-        <div style="font-size:12px; color:var(--sub); margin-top:6px">🟢 Liquidez sin cambio respecto a la actualización anterior — cartera activa de $207,236 aún pendiente de cobro</div>
+        <div style="font-size:12px; color:var(--sub); margin-top:6px">🟢 Liquidez sin cambio respecto a la actualización anterior — cartera activa de $266,672 aún pendiente de cobro</div>
       </div>
     </div>
   </div>
@@ -425,22 +433,22 @@
   <div class="insights-grid" id="insightsGrid"></div>
 
   <!-- Resumen ejecutivo -->
-  <div class="section-title">Resumen Ejecutivo — Acumulado Mar–Nov 2026</div>
+  <div class="section-title">Resumen Ejecutivo — Acumulado Mar–Dic 2026</div>
   <div class="card" style="margin-bottom:24px">
     <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center;">
       <div>
         <div style="font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">Ventas Acumuladas</div>
-        <div style="font-size:26px;font-weight:800;color:var(--azul)">$1,917,157</div>
-        <div style="font-size:12px;color:var(--sub)">Mar–Nov 2026</div>
+        <div style="font-size:26px;font-weight:800;color:var(--azul)">$2,134,207</div>
+        <div style="font-size:12px;color:var(--sub)">Mar–Dic 2026</div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">Total Órdenes</div>
-        <div style="font-size:26px;font-weight:800;color:var(--azul2)">351</div>
-        <div style="font-size:12px;color:var(--sub)">9→22→38→37→51→47→43→52→52</div>
+        <div style="font-size:26px;font-weight:800;color:var(--azul2)">367</div>
+        <div style="font-size:12px;color:var(--sub)">9→22→38→37→51→47→43→52→52→16</div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">Clientes Únicos</div>
-        <div style="font-size:26px;font-weight:800;color:var(--verde)">112</div>
+        <div style="font-size:26px;font-weight:800;color:var(--verde)">117</div>
         <div style="font-size:12px;color:var(--sub)">Base sólida y creciente</div>
       </div>
       <div>
@@ -453,7 +461,7 @@
 
 </div>
 
-<div class="footer">Reporte Semanal (se actualiza los viernes 6 pm) · GAMA SLP · Datos: CONTROL FINANCIERO GAMA SLP.xlsx · Actualizado al 28 de noviembre 2026</div>
+<div class="footer">Reporte Semanal (se actualiza los viernes 6 pm) · GAMA SLP · Datos: CONTROL FINANCIERO GAMA SLP.xlsx · Actualizado al 12 de diciembre 2026</div>
 
 <script>
 // ============================================================
@@ -461,27 +469,27 @@
 // ============================================================
 const MDATA = {
   todos: {
-    label:'Acumulado Mar–Nov 2026', periodo:'Acumulado Mar – Nov 2026', badge:'MAR – NOV 2026',
-    ventas:1917157, egresos:1385328, ordenes:351, clientes:112,
-    cobrado:1580550, pendiente:207236,
-    contado:357200, credito:1559957,
-    utilidad:531829, margen:27.7,
+    label:'Acumulado Mar–Dic 2026', periodo:'Acumulado Mar – Dic 2026', badge:'MAR – DIC 2026',
+    ventas:2134207, egresos:1546510, ordenes:367, clientes:117,
+    cobrado:1751862, pendiente:266672,
+    contado:384800, credito:1749407,
+    utilidad:587696, margen:27.5,
     utilLabel:'Ventas netas (sin IVA) − Egresos',
-    utilBadge:'27.7% margen neto (facturado)',
-    ventasBadge:'Acumulado 9 meses',
-    cobradoBadge:'$207,236 en cartera (sin IVA)',
-    egresosBadge:'72.3% de ventas netas',
-    egCats:[['Nómina',479631],['Combustible',339049],['Servicios/Admin',325499],['Infraestructura/Renta',149695],['Herramienta',37935],['Comisiones/Otros',36487],['Viáticos',11110],['Otros',5922]],
+    utilBadge:'27.5% margen neto (facturado)',
+    ventasBadge:'Acumulado 10 meses',
+    cobradoBadge:'$266,672 en cartera (sin IVA)',
+    egresosBadge:'72.5% de ventas netas',
+    egCats:[['Nómina',497525],['Combustible',357399],['Servicios/Admin',313430],['Infraestructura/Renta',149695],['Otros',119843],['Herramienta',58919],['Comisiones/Otros',36487],['Viáticos',13213]],
     servLabels:['Desazolve', 'Trampa Grasa', 'Renta Sanitario', 'Sondeo/Otros', 'Destape'],
-    servData:[139,78,54,65,15],
-    topClientes:[['HEB (todas sucursales)',513455],['GRUPO ACERERO',172250],['ASOCIACION DE COLONOS ALQUERIAS',67500],['SANIRENT',66800],['ENERGIA AMBIENTAL VEHICULAR',51500],['TRATADO DE AGUAS MACRO',49300]],
-    cxc:[{id:'GPE-0111',cliente:'VYNMSA',saldo:1800,dias:148,est:'Vencido'},{id:'GPE-0130',cliente:'DEACERO RECYCLING',saldo:3480,dias:134,est:'Vencido'},{id:'GPE-0179',cliente:'LLANTAS Y SERVICIOS MAZA',saldo:5220,dias:101,est:'Vencido'},{id:'GPE-0212',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:86,est:'Vencido'},{id:'GPE-0214',cliente:'GRUPO ACERERO',saldo:27840,dias:86,est:'Vencido'},{id:'GPE-0251',cliente:'GRUPO ACERERO',saldo:11600,dias:58,est:'Por vencer'},{id:'GPE-0252',cliente:'GRUPO ACERERO',saldo:11600,dias:58,est:'Por vencer'},{id:'GPE-0254',cliente:'DEPORTIVO 2000',saldo:10440,dias:57,est:'Por vencer'},{id:'GPE-0268',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:50,est:'Por vencer'},{id:'GPE-0291',cliente:'KOMATSU',saldo:3480,dias:49,est:'Por vencer'},{id:'GPE-0287',cliente:'WINDOW SEAT (CASA PREMIER)',saldo:6960,dias:44,est:'Por vencer'},{id:'GPE-0290',cliente:'CERVECERIA VILLACASTEL',saldo:4640,dias:38,est:'Por vencer'},{id:'GPE-0292',cliente:'KOMATSU',saldo:3480,dias:38,est:'Por vencer'},{id:'GPE-0293',cliente:'KOMATSU',saldo:1972,dias:38,est:'Por vencer'},{id:'GPE-0295',cliente:'GRUPO ACERERO',saldo:6960,dias:37,est:'Por vencer'},{id:'GPE-0304',cliente:'DEACERO RECYCLING',saldo:3480,dias:27,est:'Corriente'},{id:'GPE-0305',cliente:'RED AMBIENTAL CIPRES',saldo:2552,dias:27,est:'Corriente'},{id:'GPE-0308',cliente:'CONSORCIO ANMARJO',saldo:5220,dias:25,est:'Corriente'},{id:'GPE-0318',cliente:'POPEYES SUC EL AVION',saldo:2320,dias:16,est:'Corriente'},{id:'GPE-0319',cliente:'SOBRINA GUADALUPE TIEKIT (LAZARO DANIEL LOPEZ MARTINEZ)',saldo:1740,dias:16,est:'Corriente'},{id:'GPE-0320',cliente:'MICROCERVECERIA LA LEGENDARIA',saldo:4060,dias:15,est:'Corriente'},{id:'GPE-0321',cliente:'MICROCERVECERIA LA LEGENDARIA',saldo:4640,dias:15,est:'Corriente'},{id:'GPE-0324',cliente:'RED AMBIENTAL CIPRES',saldo:3712,dias:15,est:'Corriente'},{id:'GPE-0331',cliente:'TRATADO DE AGUAS MACRO',saldo:12180,dias:14,est:'Corriente'},{id:'GPE-0332',cliente:'GRUPO ACERERO',saldo:27840,dias:14,est:'Corriente'},{id:'GPE-0337',cliente:'ENERGIA AMBIENTAL VEHICULAR',saldo:4060,dias:10,est:'Corriente'},{id:'GPE-0338',cliente:'GRUPO ACERERO',saldo:8700,dias:10,est:'Corriente'},{id:'GPE-0343',cliente:'GRUPO ACERERO TRANSPORTES',saldo:10440,dias:8,est:'Corriente'},{id:'GPE-0348',cliente:'WINDOW SEAT (CASA PREMIER)',saldo:5220,dias:7,est:'Corriente'}],
+    servData:[151,78,57,66,15],
+    topClientes:[['HEB (todas sucursales)',513455],['GRUPO ACERERO',191450],['SANIRENT',182800],['ASOCIACION DE COLONOS ALQUERIAS',67500],['TRATADO DE AGUAS MACRO',59800],['PIE EDIFICACIONES',54000]],
+    cxc:[{id:'GPE-0111',cliente:'VYNMSA',saldo:1800,dias:162,est:'Vencido'},{id:'GPE-0130',cliente:'DEACERO RECYCLING',saldo:3480,dias:148,est:'Vencido'},{id:'GPE-0179',cliente:'LLANTAS Y SERVICIOS MAZA',saldo:5220,dias:115,est:'Vencido'},{id:'GPE-0212',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:100,est:'Vencido'},{id:'GPE-0254',cliente:'DEPORTIVO 2000',saldo:10440,dias:71,est:'Vencido'},{id:'GPE-0268',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:64,est:'Vencido'},{id:'GPE-0291',cliente:'KOMATSU',saldo:3480,dias:63,est:'Vencido'},{id:'GPE-0287',cliente:'WINDOW SEAT (CASA PREMIER)',saldo:6960,dias:58,est:'Por vencer'},{id:'GPE-0290',cliente:'CERVECERIA VILLACASTEL',saldo:4640,dias:52,est:'Por vencer'},{id:'GPE-0292',cliente:'KOMATSU',saldo:3480,dias:52,est:'Por vencer'},{id:'GPE-0293',cliente:'KOMATSU',saldo:1972,dias:52,est:'Por vencer'},{id:'GPE-0304',cliente:'DEACERO RECYCLING',saldo:3480,dias:41,est:'Por vencer'},{id:'GPE-0305',cliente:'RED AMBIENTAL CIPRES',saldo:2552,dias:41,est:'Por vencer'},{id:'GPE-0319',cliente:'SOBRINA GUADALUPE TIEKIT (LAZARO DANIEL LOPEZ MARTINEZ)',saldo:1740,dias:30,est:'Corriente'},{id:'GPE-0320',cliente:'MICROCERVECERIA LA LEGENDARIA',saldo:4060,dias:29,est:'Corriente'},{id:'GPE-0324',cliente:'RED AMBIENTAL CIPRES',saldo:3712,dias:29,est:'Corriente'},{id:'GPE-0338',cliente:'GRUPO ACERERO',saldo:8700,dias:24,est:'Corriente'},{id:'GPE-0343',cliente:'GRUPO ACERERO TRANSPORTES',saldo:10440,dias:22,est:'Corriente'},{id:'GPE-0348',cliente:'WINDOW SEAT (CASA PREMIER)',saldo:5220,dias:21,est:'Corriente'},{id:'GPE-0353',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:11,est:'Corriente'},{id:'GPE-0355',cliente:'GRUPO ACERERO',saldo:22272,dias:10,est:'Corriente'},{id:'GPE-0356',cliente:'PIE EDIFICACIONES',saldo:5568,dias:10,est:'Corriente'},{id:'GPE-0357',cliente:'CERVECERIA VILLACASTEL',saldo:3480,dias:10,est:'Corriente'},{id:'GPE-0358',cliente:'JOSE ALFREDO RIVERA MENDEZ (SUMINISTROS)',saldo:19140,dias:10,est:'Corriente'},{id:'GPE-0361',cliente:'SANIRENT',saldo:104560,dias:5,est:'Corriente'},{id:'GPE-0363',cliente:'PETROPIPE DE MEXICO',saldo:12876,dias:1,est:'Corriente'}],
     insights:[
-      {cls:'verde',icon:'📈',tit:'Ventas Netas Acumuladas $1,917,157 — 351 Órdenes en 9 Meses',desc:'La empresa generó $1,917,157 en ventas netas (sin IVA) desde su arranque en marzo, con 112 clientes únicos atendidos en el período (noviembre en curso al 26 de noviembre).'},
-      {cls:'verde',icon:'✅',tit:'Liquidez Bancaria Positiva',desc:'El saldo bancario total es positivo, $62,244 (fiscal $49,901, no fiscal $11,223, efectivo $1,121); corresponde al último saldo bancario capturado (corte de septiembre). Noviembre aún no tiene saldo al corte; el flujo del Excel estima un cierre calculado de $91,096.'},
-      {cls:'naranja',icon:'📋',tit:'$207,236 en Cartera Activa — 29 Órdenes Pendientes',desc:'La cartera por cobrar es de $207,236, con 5 vencidas, 10 por vencer, 14 corrientes. Requiere seguimiento activo de cobranza, sobre todo en las cuentas vencidas.'},
-      {cls:'azul2',icon:'🏬',tit:'HEB: Cliente Ancla con $513,455 en Ventas (26.8%)',desc:'Las sucursales de HEB representan el mayor cliente del período. La relación es sólida pero concentra una parte relevante de la facturación.'},
-      {cls:'morado',icon:'🚗',tit:'GRUPO ACERERO se Consolida como Segundo Cliente ($172,250)',desc:'GRUPO ACERERO acumula $172,250 en el período, confirmando la diversificación de la cartera de clientes más allá de HEB.'}
+      {cls:'verde',icon:'📈',tit:'Ventas Netas Acumuladas $2,134,207 — 367 Órdenes en 10 Meses',desc:'La empresa generó $2,134,207 en ventas netas (sin IVA) desde su arranque en marzo, con 117 clientes únicos atendidos en el período (diciembre en curso al 11 de diciembre).'},
+      {cls:'verde',icon:'✅',tit:'Liquidez Bancaria Positiva',desc:'El saldo bancario total es positivo, $62,244 (fiscal $49,901, no fiscal $11,223, efectivo $1,121); corresponde al último saldo bancario capturado (corte de septiembre). Noviembre aún no tiene saldo al corte; el flujo del Excel estima un cierre calculado de $69,030.'},
+      {cls:'naranja',icon:'📋',tit:'$266,672 en Cartera Activa — 26 Órdenes Pendientes',desc:'La cartera por cobrar es de $266,672, con 7 vencidas, 6 por vencer, 13 corrientes. Requiere seguimiento activo de cobranza, sobre todo en las cuentas vencidas.'},
+      {cls:'azul2',icon:'🏬',tit:'HEB: Cliente Ancla con $513,455 en Ventas (24.1%)',desc:'Las sucursales de HEB representan el mayor cliente del período. La relación es sólida pero concentra una parte relevante de la facturación.'},
+      {cls:'morado',icon:'🚗',tit:'GRUPO ACERERO se Consolida como Segundo Cliente ($191,450)',desc:'GRUPO ACERERO acumula $191,450 en el período, confirmando la diversificación de la cartera de clientes más allá de HEB.'}
     ]
   },
   marzo: {
@@ -591,7 +599,7 @@ const MDATA = {
     servLabels:['Desazolve', 'Trampa Grasa', 'Renta Sanitario', 'Sondeo/Otros', 'Destape'],
     servData:[18,10,9,11,3],
     topClientes:[['HEB (todas sucursales)',90000],['McDONALD\'S CHALITA',13500],['GRUPO ACERERO',12950],['LLANTAS Y SERVICIOS MAZA',10000],['Sanitarios Evento',9500]],
-    cxc:[{id:'GPE-0111',cliente:'VYNMSA',saldo:1800,dias:148,est:'Vencido'},{id:'GPE-0130',cliente:'DEACERO RECYCLING',saldo:3480,dias:134,est:'Vencido'}],
+    cxc:[{id:'GPE-0111',cliente:'VYNMSA',saldo:1800,dias:162,est:'Vencido'},{id:'GPE-0130',cliente:'DEACERO RECYCLING',saldo:3480,dias:148,est:'Vencido'}],
     insights:[
       {cls:'verde',icon:'📊',tit:'Julio: 51 Órdenes, $236,102 en Ventas Netas',desc:'39 clientes atendidos en el mes. Margen positivo de 26.5% sobre ventas netas.'},
       {cls:'naranja',icon:'💸',tit:'Nómina: 40% de los Egresos del Mes',desc:'Egresos totales de $173,629, liderados por Nómina ($68,665).'},
@@ -614,7 +622,7 @@ const MDATA = {
     servLabels:['Desazolve', 'Trampa Grasa', 'Renta Sanitario', 'Sondeo/Otros', 'Destape'],
     servData:[16,17,7,7,0],
     topClientes:[['HEB (todas sucursales)',61600],['GRUPO ACERERO',53800],['CAFENNIO (LIMSY)',16500],['MINERVA COLONIA MARAVILLAS',11300],['COLONIA CERRITO',9000]],
-    cxc:[{id:'GPE-0179',cliente:'LLANTAS Y SERVICIOS MAZA',saldo:5220,dias:101,est:'Vencido'}],
+    cxc:[{id:'GPE-0179',cliente:'LLANTAS Y SERVICIOS MAZA',saldo:5220,dias:115,est:'Vencido'}],
     insights:[
       {cls:'verde',icon:'📊',tit:'Agosto: 47 Órdenes, $229,100 en Ventas Netas',desc:'30 clientes atendidos en el mes. Margen positivo de 18.4% sobre ventas netas.'},
       {cls:'naranja',icon:'💸',tit:'Nómina: 39% de los Egresos del Mes',desc:'Egresos totales de $187,016, liderados por Nómina ($72,137).'},
@@ -625,70 +633,93 @@ const MDATA = {
   septiembre: {
     label:'Septiembre 2026', periodo:'Septiembre 2026', badge:'SEPTIEMBRE 2026',
     ventas:266300, egresos:167615, ordenes:43, clientes:28,
-    cobrado:193198, pendiente:33640,
+    cobrado:193198, pendiente:5800,
     contado:29000, credito:237300,
     utilidad:98685, margen:37.1,
     utilLabel:'Ventas netas (sin IVA) − Egresos',
     utilBadge:'37.1% margen neto (facturado)',
     ventasBadge:'43 órdenes en el mes',
-    cobradoBadge:'$33,640 en cartera (sin IVA)',
+    cobradoBadge:'$5,800 en cartera (sin IVA)',
     egresosBadge:'62.9% de ventas netas',
     egCats:[['Nómina',53591],['Combustible',43793],['Infraestructura/Renta',38800],['Servicios/Admin',29017],['Herramienta',1107],['Viáticos',727],['Comisiones/Otros',580]],
     servLabels:['Desazolve', 'Trampa Grasa', 'Renta Sanitario', 'Sondeo/Otros', 'Destape'],
     servData:[14,8,8,12,1],
     topClientes:[['HEB (todas sucursales)',90000],['GRUPO ACERERO',24000],['CHEDRAUI (LAZARO DANIEL LOPEZ MARTINEZ)',19500],['SUMINISTROS Y SERVICIOS (JOSE ALFREDO RIVERA)',13000],['TIERRA NUEVA',12500]],
-    cxc:[{id:'GPE-0212',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:86,est:'Vencido'},{id:'GPE-0214',cliente:'GRUPO ACERERO',saldo:27840,dias:86,est:'Vencido'}],
+    cxc:[{id:'GPE-0212',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:100,est:'Vencido'}],
     insights:[
       {cls:'verde',icon:'📊',tit:'Septiembre: 43 Órdenes, $266,300 en Ventas Netas',desc:'28 clientes atendidos en el mes. Margen positivo de 37.1% sobre ventas netas.'},
       {cls:'naranja',icon:'💸',tit:'Nómina: 32% de los Egresos del Mes',desc:'Egresos totales de $167,615, liderados por Nómina ($53,591).'},
-      {cls:'naranja',icon:'📋',tit:'Cartera de Septiembre: $33,640 en 2 Órdenes',desc:'Cartera activa de septiembre: 2 vencidas. Conviene priorizar la cobranza antes de que las cuentas envejezcan más.'},
+      {cls:'naranja',icon:'📋',tit:'Cartera de Septiembre: $5,800 en 1 Órdenes',desc:'Cartera activa de septiembre: 1 vencida. Conviene priorizar la cobranza antes de que las cuentas envejezcan más.'},
       {cls:'azul2',icon:'🏆',tit:'HEB (todas sucursales): Cliente Principal del Mes ($90,000)',desc:'HEB (todas sucursales) lideró las ventas de septiembre con $90,000.'}
     ]
   },
   octubre: {
     label:'Octubre 2026', periodo:'Octubre 2026', badge:'OCTUBRE 2026',
     ventas:357800, egresos:228158, ordenes:52, clientes:32,
-    cobrado:335148, pendiente:66932,
+    cobrado:335148, pendiente:36772,
     contado:14600, credito:343200,
     utilidad:129642, margen:36.2,
     utilLabel:'Ventas netas (sin IVA) − Egresos',
     utilBadge:'36.2% margen neto (facturado)',
     ventasBadge:'52 órdenes en el mes',
-    cobradoBadge:'$66,932 en cartera (sin IVA)',
+    cobradoBadge:'$36,772 en cartera (sin IVA)',
     egresosBadge:'63.8% de ventas netas',
     egCats:[['Nómina',79767],['Servicios/Admin',75173],['Combustible',68362],['Herramienta',2958],['Viáticos',1317],['Comisiones/Otros',580]],
     servLabels:['Desazolve', 'Trampa Grasa', 'Renta Sanitario', 'Sondeo/Otros', 'Destape'],
     servData:[23,13,6,7,3],
     topClientes:[['HEB (todas sucursales)',61600],['GRUPO ACERERO',50000],['MUNICIPIO CERRO DE SANPEDRO',32000],['SANIRENT',28000],['ASOCIACION DE COLONOS DEL FRACCIONAMIENTO',26500]],
-    cxc:[{id:'GPE-0251',cliente:'GRUPO ACERERO',saldo:11600,dias:58,est:'Por vencer'},{id:'GPE-0252',cliente:'GRUPO ACERERO',saldo:11600,dias:58,est:'Por vencer'},{id:'GPE-0254',cliente:'DEPORTIVO 2000',saldo:10440,dias:57,est:'Por vencer'},{id:'GPE-0268',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:50,est:'Por vencer'},{id:'GPE-0291',cliente:'KOMATSU',saldo:3480,dias:49,est:'Por vencer'},{id:'GPE-0287',cliente:'WINDOW SEAT (CASA PREMIER)',saldo:6960,dias:44,est:'Por vencer'},{id:'GPE-0290',cliente:'CERVECERIA VILLACASTEL',saldo:4640,dias:38,est:'Por vencer'},{id:'GPE-0292',cliente:'KOMATSU',saldo:3480,dias:38,est:'Por vencer'},{id:'GPE-0293',cliente:'KOMATSU',saldo:1972,dias:38,est:'Por vencer'},{id:'GPE-0295',cliente:'GRUPO ACERERO',saldo:6960,dias:37,est:'Por vencer'}],
+    cxc:[{id:'GPE-0254',cliente:'DEPORTIVO 2000',saldo:10440,dias:71,est:'Vencido'},{id:'GPE-0268',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:64,est:'Vencido'},{id:'GPE-0291',cliente:'KOMATSU',saldo:3480,dias:63,est:'Vencido'},{id:'GPE-0287',cliente:'WINDOW SEAT (CASA PREMIER)',saldo:6960,dias:58,est:'Por vencer'},{id:'GPE-0290',cliente:'CERVECERIA VILLACASTEL',saldo:4640,dias:52,est:'Por vencer'},{id:'GPE-0292',cliente:'KOMATSU',saldo:3480,dias:52,est:'Por vencer'},{id:'GPE-0293',cliente:'KOMATSU',saldo:1972,dias:52,est:'Por vencer'}],
     insights:[
       {cls:'verde',icon:'📊',tit:'Octubre: 52 Órdenes, $357,800 en Ventas Netas',desc:'32 clientes atendidos en el mes. Margen positivo de 36.2% sobre ventas netas.'},
       {cls:'naranja',icon:'💸',tit:'Nómina: 35% de los Egresos del Mes',desc:'Egresos totales de $228,158, liderados por Nómina ($79,767).'},
-      {cls:'naranja',icon:'📋',tit:'Cartera de Octubre: $66,932 en 10 Órdenes',desc:'Cartera activa de octubre: 10 por vencer. Conviene priorizar la cobranza antes de que las cuentas envejezcan más.'},
+      {cls:'naranja',icon:'📋',tit:'Cartera de Octubre: $36,772 en 7 Órdenes',desc:'Cartera activa de octubre: 3 vencidas, 4 por vencer. Conviene priorizar la cobranza antes de que las cuentas envejezcan más.'},
       {cls:'azul2',icon:'🏆',tit:'HEB (todas sucursales): Cliente Principal del Mes ($61,600)',desc:'HEB (todas sucursales) lideró las ventas de octubre con $61,600.'}
     ]
   },
   noviembre: {
     label:'Noviembre 2026', periodo:'Noviembre 2026', badge:'NOVIEMBRE 2026',
     ventas:316855, egresos:207750, ordenes:52, clientes:37,
-    cobrado:275003, pendiente:96164,
+    cobrado:292853, pendiente:39904,
     contado:63600, credito:253255,
     utilidad:109106, margen:34.4,
     utilLabel:'Ventas netas (sin IVA) − Egresos',
     utilBadge:'34.4% margen neto (facturado)',
-    ventasBadge:'52 órdenes en el mes (al 26-nov)',
-    cobradoBadge:'$96,164 en cartera (sin IVA)',
+    ventasBadge:'52 órdenes en el mes',
+    cobradoBadge:'$39,904 en cartera (sin IVA)',
     egresosBadge:'65.6% de ventas netas',
-    egCats:[['Servicios/Admin',86639],['Nómina',68353],['Combustible',50395],['Otros',1514],['Comisiones/Otros',435],['Viáticos',414]],
+    egCats:[['Servicios/Admin',73628],['Nómina',68353],['Combustible',50395],['Otros',14525],['Comisiones/Otros',435],['Viáticos',414]],
     servLabels:['Desazolve', 'Trampa Grasa', 'Renta Sanitario', 'Sondeo/Otros', 'Destape'],
     servData:[16,13,9,14,0],
     topClientes:[['HEB (todas sucursales)',58655],['SANIRENT',38800],['GRUPO ACERERO',31500],['MARIA INES',29000],['JOSE ALFREDO RIVERA MENDEZ (SUMINISTROS)',16500]],
-    cxc:[{id:'GPE-0304',cliente:'DEACERO RECYCLING',saldo:3480,dias:27,est:'Corriente'},{id:'GPE-0305',cliente:'RED AMBIENTAL CIPRES',saldo:2552,dias:27,est:'Corriente'},{id:'GPE-0308',cliente:'CONSORCIO ANMARJO',saldo:5220,dias:25,est:'Corriente'},{id:'GPE-0318',cliente:'POPEYES SUC EL AVION',saldo:2320,dias:16,est:'Corriente'},{id:'GPE-0319',cliente:'SOBRINA GUADALUPE TIEKIT (LAZARO DANIEL LOPEZ MARTINEZ)',saldo:1740,dias:16,est:'Corriente'},{id:'GPE-0320',cliente:'MICROCERVECERIA LA LEGENDARIA',saldo:4060,dias:15,est:'Corriente'},{id:'GPE-0321',cliente:'MICROCERVECERIA LA LEGENDARIA',saldo:4640,dias:15,est:'Corriente'},{id:'GPE-0324',cliente:'RED AMBIENTAL CIPRES',saldo:3712,dias:15,est:'Corriente'},{id:'GPE-0331',cliente:'TRATADO DE AGUAS MACRO',saldo:12180,dias:14,est:'Corriente'},{id:'GPE-0332',cliente:'GRUPO ACERERO',saldo:27840,dias:14,est:'Corriente'},{id:'GPE-0337',cliente:'ENERGIA AMBIENTAL VEHICULAR',saldo:4060,dias:10,est:'Corriente'},{id:'GPE-0338',cliente:'GRUPO ACERERO',saldo:8700,dias:10,est:'Corriente'},{id:'GPE-0343',cliente:'GRUPO ACERERO TRANSPORTES',saldo:10440,dias:8,est:'Corriente'},{id:'GPE-0348',cliente:'WINDOW SEAT (CASA PREMIER)',saldo:5220,dias:7,est:'Corriente'}],
+    cxc:[{id:'GPE-0304',cliente:'DEACERO RECYCLING',saldo:3480,dias:41,est:'Por vencer'},{id:'GPE-0305',cliente:'RED AMBIENTAL CIPRES',saldo:2552,dias:41,est:'Por vencer'},{id:'GPE-0319',cliente:'SOBRINA GUADALUPE TIEKIT (LAZARO DANIEL LOPEZ MARTINEZ)',saldo:1740,dias:30,est:'Corriente'},{id:'GPE-0320',cliente:'MICROCERVECERIA LA LEGENDARIA',saldo:4060,dias:29,est:'Corriente'},{id:'GPE-0324',cliente:'RED AMBIENTAL CIPRES',saldo:3712,dias:29,est:'Corriente'},{id:'GPE-0338',cliente:'GRUPO ACERERO',saldo:8700,dias:24,est:'Corriente'},{id:'GPE-0343',cliente:'GRUPO ACERERO TRANSPORTES',saldo:10440,dias:22,est:'Corriente'},{id:'GPE-0348',cliente:'WINDOW SEAT (CASA PREMIER)',saldo:5220,dias:21,est:'Corriente'}],
     insights:[
-      {cls:'verde',icon:'📊',tit:'Noviembre: 52 Órdenes, $316,855 en Ventas Netas (mes en curso, al 26 de noviembre)',desc:'37 clientes atendidos en el mes; 80% facturado a crédito ($253,255 de $316,855). Con egresos capturados al 26 de noviembre, el margen parcial es de 34.4%.'},
-      {cls:'naranja',icon:'💸',tit:'Servicios/Admin: 42% de los Egresos del Mes',desc:'Egresos totales de $207,750, liderados por Servicios/Admin ($86,639).'},
-      {cls:'naranja',icon:'📋',tit:'Cartera de Noviembre: $96,164 en 14 Órdenes',desc:'Cartera activa de noviembre: 14 corrientes. Conviene priorizar la cobranza antes de que las cuentas envejezcan más.'},
+      {cls:'verde',icon:'📊',tit:'Noviembre: 52 Órdenes, $316,855 en Ventas Netas',desc:'37 clientes atendidos en el mes. Margen positivo de 34.4% sobre ventas netas.'},
+      {cls:'naranja',icon:'💸',tit:'Servicios/Admin: 35% de los Egresos del Mes',desc:'Egresos totales de $207,750, liderados por Servicios/Admin ($73,628).'},
+      {cls:'naranja',icon:'📋',tit:'Cartera de Noviembre: $39,904 en 8 Órdenes',desc:'Cartera activa de noviembre: 2 por vencer, 6 corrientes. Conviene priorizar la cobranza antes de que las cuentas envejezcan más.'},
       {cls:'azul2',icon:'🏆',tit:'HEB (todas sucursales): Cliente Principal del Mes ($58,655)',desc:'HEB (todas sucursales) lideró las ventas de noviembre con $58,655.'}
+    ]
+  },
+  diciembre: {
+    label:'Diciembre 2026', periodo:'Diciembre 2026', badge:'DICIEMBRE 2026',
+    ventas:217050, egresos:161183, ordenes:16, clientes:16,
+    cobrado:153462, pendiente:173696,
+    contado:27600, credito:189450,
+    utilidad:55867, margen:25.7,
+    utilLabel:'Ventas netas (sin IVA) − Egresos',
+    utilBadge:'25.7% margen neto (facturado)',
+    ventasBadge:'16 órdenes en el mes (al 11-dic)',
+    cobradoBadge:'$173,696 en cartera (sin IVA)',
+    egresosBadge:'74.3% de ventas netas',
+    egCats:[['Otros',100910],['Herramienta',20984],['Combustible',18349],['Nómina',17895],['Viáticos',2103],['Servicios/Admin',942]],
+    servLabels:['Desazolve', 'Trampa Grasa', 'Renta Sanitario', 'Sondeo/Otros', 'Destape'],
+    servData:[12,0,3,1,0],
+    topClientes:[['SANIRENT',116000],['GRUPO ACERERO',19200],['JOSE ALFREDO RIVERA MENDEZ (SUMINISTROS)',16500],['RECUPERADORA DE MATERIALES OCAMPO',12000],['PETROPIPE DE MEXICO',11100]],
+    cxc:[{id:'GPE-0353',cliente:'AUTOTRANSPORTES EL BISONTE',saldo:5800,dias:11,est:'Corriente'},{id:'GPE-0355',cliente:'GRUPO ACERERO',saldo:22272,dias:10,est:'Corriente'},{id:'GPE-0356',cliente:'PIE EDIFICACIONES',saldo:5568,dias:10,est:'Corriente'},{id:'GPE-0357',cliente:'CERVECERIA VILLACASTEL',saldo:3480,dias:10,est:'Corriente'},{id:'GPE-0358',cliente:'JOSE ALFREDO RIVERA MENDEZ (SUMINISTROS)',saldo:19140,dias:10,est:'Corriente'},{id:'GPE-0361',cliente:'SANIRENT',saldo:104560,dias:5,est:'Corriente'},{id:'GPE-0363',cliente:'PETROPIPE DE MEXICO',saldo:12876,dias:1,est:'Corriente'}],
+    insights:[
+      {cls:'verde',icon:'📊',tit:'Diciembre: 16 Órdenes, $217,050 en Ventas Netas (mes en curso, al 11 de diciembre)',desc:'16 clientes atendidos en el mes; 87% facturado a crédito ($189,450 de $217,050). Con egresos capturados al 11 de diciembre, el margen parcial es de 25.7%.'},
+      {cls:'naranja',icon:'💸',tit:'Otros: 63% de los Egresos del Mes',desc:'Egresos totales de $161,183, liderados por Otros ($100,910).'},
+      {cls:'naranja',icon:'📋',tit:'Cartera de Diciembre: $173,696 en 7 Órdenes',desc:'Cartera activa de diciembre: 7 corrientes. Conviene priorizar la cobranza antes de que las cuentas envejezcan más.'},
+      {cls:'azul2',icon:'🏆',tit:'SANIRENT: Cliente Principal del Mes ($116,000)',desc:'SANIRENT lideró las ventas de diciembre con $116,000.'}
     ]
   }
 };
@@ -704,7 +735,7 @@ const C = {
   cian:'#0891B2',   cianL:'rgba(8,145,178,0.15)',
   morado:'#7C3AED', gris:'#94A3B8'
 };
-const LABELS4 = ['Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre'];
+const LABELS4 = ['Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const defOpts = { responsive:true, maintainAspectRatio:false,
   plugins:{ legend:{ labels:{ font:{size:11}, boxWidth:12 } } } };
 
@@ -719,15 +750,15 @@ function initTendencia() {
     data:{
       labels: LABELS4,
       datasets:[
-        { label:'Ventas', data:[30500,75300,220800,184400,236102,229100,266300,357800,316855],
-          backgroundColor:[C.azulL,C.azulL,C.azulL,C.azulL,C.cian,C.azulL,C.azulL,C.azulL,C.azulL],
-          borderColor:[C.azul,C.azul,C.azul,C.azul,C.cian,C.azul,C.azul,C.azul,C.azul],
+        { label:'Ventas', data:[30500,75300,220800,184400,236102,229100,266300,357800,316855,217050],
+          backgroundColor:[C.azulL,C.azulL,C.azulL,C.azulL,C.cian,C.azulL,C.azulL,C.azulL,C.azulL,C.azulL],
+          borderColor:[C.azul,C.azul,C.azul,C.azul,C.cian,C.azul,C.azul,C.azul,C.azul,C.azul],
           borderWidth:2, borderRadius:6, order:2 },
-        { label:'Egresos', data:[35431,108258,123023,154447,173629,187016,167615,228158,207750],
-          backgroundColor:[C.naranjaL,C.naranjaL,C.naranja,C.naranjaL,C.naranjaL,C.naranjaL,C.naranjaL,C.naranjaL,C.naranjaL],
+        { label:'Egresos', data:[35431,108258,123023,154447,173629,187016,167615,228158,207750,161183],
+          backgroundColor:[C.naranjaL,C.naranjaL,C.naranja,C.naranjaL,C.naranjaL,C.naranjaL,C.naranjaL,C.naranjaL,C.naranjaL,C.naranjaL],
           borderColor:C.naranja, borderWidth:2, borderRadius:6, order:2 },
         { type:'line', label:'Utilidad (V-E)',
-          data:[-4931,-32958,97777,29953,62473,42084,98685,129642,109106],
+          data:[-4931,-32958,97777,29953,62473,42084,98685,129642,109106,55867],
           borderColor:C.verde, backgroundColor:C.verdeL,
           borderWidth:2.5, pointRadius:5, fill:false, order:1 }
       ]
@@ -785,10 +816,10 @@ function initMix() {
     data:{
       labels: LABELS4,
       datasets:[
-        { label:'Contado', data:[12400,51800,56800,42900,41900,44200,29000,14600,63600],
-          backgroundColor:[C.verdeL,C.verdeL,C.verde,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL], borderRadius:6 },
-        { label:'Crédito', data:[18100,23500,164000,141500,194202,184900,237300,343200,253255],
-          backgroundColor:[C.rojoL,C.rojoL,C.rojo,C.rojoL,C.rojoL,C.rojoL,C.rojoL,C.rojoL,C.rojoL], borderRadius:6 }
+        { label:'Contado', data:[12400,51800,56800,42900,41900,44200,29000,14600,63600,27600],
+          backgroundColor:[C.verdeL,C.verdeL,C.verde,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL], borderRadius:6 },
+        { label:'Crédito', data:[18100,23500,164000,141500,194202,184900,237300,343200,253255,189450],
+          backgroundColor:[C.rojoL,C.rojoL,C.rojo,C.rojoL,C.rojoL,C.rojoL,C.rojoL,C.rojoL,C.rojoL,C.rojoL], borderRadius:6 }
       ]
     },
     options:{ ...defOpts,
@@ -807,8 +838,8 @@ function initOrdenes() {
     data:{
       labels: LABELS4,
       datasets:[
-        { label:'Órdenes', data:[9,22,38,37,51,47,43,52,52], backgroundColor:C.azul, borderRadius:6 },
-        { type:'line', label:'Clientes Únicos', data:[9,19,26,29,39,30,28,32,37],
+        { label:'Órdenes', data:[9,22,38,37,51,47,43,52,52,16], backgroundColor:C.azul, borderRadius:6 },
+        { type:'line', label:'Clientes Únicos', data:[9,19,26,29,39,30,28,32,37,16],
           borderColor:C.verde, backgroundColor:C.verdeL,
           borderWidth:2.5, pointRadius:6, fill:false }
       ]
@@ -828,11 +859,11 @@ function initServiciosMes() {
     data:{
       labels: LABELS4,
       datasets:[
-        { label:'Desazolve',       data:[5,15,17,15,18,16,14,23,16], backgroundColor:C.azul,    borderRadius:4 },
-        { label:'Trampa Grasa',    data:[1,0,9,7,10,17,8,13,13], backgroundColor:C.verde,   borderRadius:4 },
-        { label:'Renta Sanitario', data:[2,4,4,5,9,7,8,6,9], backgroundColor:C.naranja, borderRadius:4 },
-        { label:'Destape',         data:[0,2,2,4,3,0,1,3,0], backgroundColor:'#8B5CF6', borderRadius:4 },
-        { label:'Sondeo/Otros',    data:[1,1,6,6,11,7,12,7,14], backgroundColor:C.gris,    borderRadius:4 }
+        { label:'Desazolve',       data:[5,15,17,15,18,16,14,23,16,12], backgroundColor:C.azul,    borderRadius:4 },
+        { label:'Trampa Grasa',    data:[1,0,9,7,10,17,8,13,13,0], backgroundColor:C.verde,   borderRadius:4 },
+        { label:'Renta Sanitario', data:[2,4,4,5,9,7,8,6,9,3], backgroundColor:C.naranja, borderRadius:4 },
+        { label:'Destape',         data:[0,2,2,4,3,0,1,3,0,0], backgroundColor:'#8B5CF6', borderRadius:4 },
+        { label:'Sondeo/Otros',    data:[1,1,6,6,11,7,12,7,14,1], backgroundColor:C.gris,    borderRadius:4 }
       ]
     },
     options:{ ...defOpts,
@@ -908,9 +939,9 @@ function updateEgresos(mes) {
 }
 
 function updateMix(mes) {
-  const idx = {marzo:0,abril:1,mayo:2,junio:3,julio:4,agosto:5,septiembre:6,octubre:7,noviembre:8}[mes];
-  const cC = [C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL];
-  const cR = [C.rojoL, C.rojoL, C.rojoL, C.rojoL, C.rojoL, C.rojoL, C.rojoL,C.rojoL,C.rojoL];
+  const idx = {marzo:0,abril:1,mayo:2,junio:3,julio:4,agosto:5,septiembre:6,octubre:7,noviembre:8,diciembre:9}[mes];
+  const cC = [C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL,C.verdeL];
+  const cR = [C.rojoL, C.rojoL, C.rojoL, C.rojoL, C.rojoL, C.rojoL, C.rojoL,C.rojoL,C.rojoL,C.rojoL];
   if (idx!==undefined) { cC[idx]=C.verde; cR[idx]=C.rojo; }
   else { cC.fill(C.verde); cR.fill(C.rojo); }
   charts.mix.data.datasets[0].backgroundColor = cC;

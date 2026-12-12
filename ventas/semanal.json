@@ -79,6 +79,13 @@
    "corte": "2026-11-28",
    "ventas": 316855.17,
    "cobrado": 275003.04
+  },
+  {
+   "anio": 2026,
+   "mes": 12,
+   "corte": "2026-12-12",
+   "ventas": 217050.0,
+   "cobrado": 153462.07
   }
  ],
  "cierres_preliminares": {
