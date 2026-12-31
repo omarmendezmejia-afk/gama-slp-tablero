@@ -168,7 +168,7 @@ const SUPABASE_KEY = 'sb_publishable_6ecWkQ8pQl3EdgqGbHb2GQ_ka3NsAMq';
 const RUTAS = {
   'resumen-historico': ['resumen_historico_mensual', 'select=*&order=sucursal,mes'],
   'egresos-categoria': ['public_egresos_categoria', 'select=*&order=sucursal,anio,mes'],
-  'cxc-historico':     ['cuentas_por_cobrar_historico', 'select=*&order=dias.desc'],
+  'cxc-historico':     ['cuentas_por_cobrar_historico', 'select=*&saldo=gt.0&order=dias.desc'],
   'saldos-actuales':   ['public_saldos_actuales', 'select=*'],
   'resumen-vivo':      ['public_resumen_vivo', 'select=*&order=sucursal,anio,mes'],
   'cxc-vivo':          ['public_cxc_vivo', 'select=*&order=dias.desc'],

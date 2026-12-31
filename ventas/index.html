@@ -189,7 +189,7 @@ function nextMonth(a, m){ return m === 12 ? [a+1, 1] : [a, m+1]; }
 async function loadData(){
   const [hist, cxcHist, cxcVivo, metasDb, metasJson, semanal] = await Promise.all([
     pgFetch('resumen_historico_mensual', 'select=*&order=sucursal,anio,mes'),
-    pgFetch('cuentas_por_cobrar_historico', 'select=*&order=saldo.desc'),
+    pgFetch('cuentas_por_cobrar_historico', 'select=*&saldo=gt.0&order=saldo.desc'),
     pgFetch('public_cxc_vivo', 'select=*&order=saldo.desc').catch(()=>[]),
     fetchMetasDb(),
     fetchJson('metas.json'),
