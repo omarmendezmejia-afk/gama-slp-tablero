@@ -99,7 +99,7 @@
 <div class="footer" id="footer"></div>
 
 <script>
-const D = {"mes": "Diciembre 2026", "corte": "2026-12-12", "generado": "2026-12-12", "periodo": {"desde": "2026-11-25", "hasta": "2026-12-24"}, "total": {"ventas": 882795.0, "pagado": 287570.0, "parcial": 0.0, "pendiente": 595225.0, "registros": 221}, "ticket": 3994.55, "lineas": {"Servicios": {"ventas": 444055.0, "pagado": 158500.0, "parcial": 0.0, "pendiente": 285555.0, "registros": 96}, "Sanitarios": {"ventas": 438740.0, "pagado": 129070.0, "parcial": 0.0, "pendiente": 309670.0, "registros": 125}}, "origenes": [{"origen": "Servicios", "linea": "Servicios", "ventas": 308600.0}, {"origen": "Marco Guerrero", "linea": "Servicios", "ventas": 11200.0}, {"origen": "Krispy Kreme", "linea": "Servicios", "ventas": 73950.0}, {"origen": "HEB", "linea": "Servicios", "ventas": 50305.0}, {"origen": "Sanitarios", "linea": "Sanitarios", "ventas": 305440.0, "pagado": 129070.0, "pendiente": 176370.0, "registros": 86}, {"origen": "VYNMSA", "linea": "Sanitarios", "ventas": 0.0, "pagado": 0.0, "pendiente": 0.0, "registros": 0}, {"origen": "Paul (HR2)", "linea": "Sanitarios", "ventas": 133300.0, "pagado": 0.0, "pendiente": 133300.0, "registros": 39}], "metodo": {"FISCAL": {"importe": 398155.0, "servicios": 83}, "EFECTIVO": {"importe": 20700.0, "servicios": 7}, "BBVA": {"importe": 18200.0, "servicios": 5}}, "banco": null, "notas": ["Ventas tomadas de la primera hoja (resumen) de cada archivo: servicios y sanitarios. No hay detalle por cliente ni por semana.", "Esta semana no se recibió estado de cuenta BBVA, así que el reporte no trae egresos."], "avisos": []};
+const D = {"mes": "Diciembre 2026", "corte": "2026-12-24", "generado": "2026-12-31", "periodo": {"desde": "2026-11-25", "hasta": "2026-12-24"}, "total": {"ventas": 1206634, "pagado": 586469, "parcial": 0, "pendiente": 620165, "registros": null}, "ticket": null, "lineas": {"Servicios": {"ventas": 0, "pagado": 0, "parcial": 0, "pendiente": 0, "registros": null}, "Sanitarios": {"ventas": 0, "pagado": 0, "parcial": 0, "pendiente": 0, "registros": null}}, "origenes": [], "metodo": {}, "banco": {"egresos": 864748.57, "desde": "2026-11-25", "hasta": "2026-12-24", "traspasos": 0, "saldo_final": null, "detalle": [], "categorias": {"Nómina": {"importe": 238464.53}, "Mtto. unidades": {"importe": 205033.58}, "Combustible": {"importe": 197699.78}, "Impuestos": {"importe": 83930.25}, "Tiros": {"importe": 43183.0}, "Gastos fijos": {"importe": 35889.79}, "Otros gastos": {"importe": 27443.6}, "Insumos sanitarios": {"importe": 23353.21}, "Insumos ferreteros": {"importe": 5192.7}, "Mejoras unidades": {"importe": 2876.13}, "Caja chica": {"importe": 1682.0}}}, "notas": ["Cierre definitivo del mes comercial de diciembre (25 nov – 24 dic), tomado del Excel de indicadores QRO, igual que el Tablero cierre.", "Utilidad = cobrado del mes + recuperación de meses anteriores − gastos (criterio del Excel de indicadores).", "El cierre no trae desglose por origen, línea ni forma de pago; para ese detalle ver el corte semanal anterior."], "avisos": [], "cierre": {"cobrado_mes": 586469, "recupero_ant": 427961.19, "cobrado_total": 1014430.19, "gastos": 864748.57, "utilidad": 149681.62, "cxc": 620165, "margen_op": 28.3, "crec": -20.8}};
 const $ = id => document.getElementById(id);
 const mx = v => '$' + Math.round(v).toLocaleString('es-MX');
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -162,6 +162,30 @@ $('tCargos').innerHTML = `<tr><th>Fecha</th><th>Concepto</th><th class="hide-m">
 
 const notas = [...(D.notas || []), ...(D.avisos || [])];
 $('notas').innerHTML = `<b>Para leer este reporte</b><ul>${notas.map(n => `<li>${n}</li>`).join('')}</ul>`;
+</script>
+<script>
+/* cierre-mes: si D.cierre existe, el reporte muestra el cierre definitivo del mes */
+if (D.cierre) { const K = D.cierre, T = D.total;
+  const card = (l, v, s, c) => `<div class="kpi" style="--c:${c}"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-sub">${s}</div></div>`;
+  $('kpis').innerHTML = [
+    card('Ventas del mes', mx(T.ventas), `cierre de ${D.mes} · ${K.crec}% vs mes anterior`, C.azul),
+    card('Cobrado del mes', mx(K.cobrado_mes), `${pct(K.cobrado_mes, T.ventas)}% de lo vendido`, C.verde),
+    card('Recuperación meses anteriores', mx(K.recupero_ant), `cobrado total ${mx(K.cobrado_total)}`, C.cian),
+    card('Por cobrar', mx(K.cxc), `${pct(K.cxc, T.ventas)}% de lo vendido`, C.naranja),
+    card('Gastos', mx(K.gastos), 'gastos del cierre del mes', C.rojo),
+    card('Utilidad', mx(K.utilidad), `margen operativo ${K.margen_op}%`, K.utilidad >= 0 ? C.verde : C.rojo),
+  ].join('');
+  document.querySelector('.charts-3').style.display = 'none';
+  $('chMet').closest('.card').style.display = 'none';
+  $('tCargos').closest('.card').style.display = 'none';
+  $('secEg').querySelector('.section-title').textContent = 'Gastos del cierre por categoría';
+  const r = (n, v, cls='') => `<tr class="${cls}"><td>${n}</td><td class="n">${mx(v)}</td></tr>`;
+  $('tCobranza').innerHTML = '<tr><th>Concepto</th><th class="n">Importe</th></tr>' +
+    r('Ventas del mes (sin IVA)', T.ventas) + r('Cobrado del mes', K.cobrado_mes) + r('Por cobrar del mes', K.cxc) +
+    r('Recuperación de meses anteriores', K.recupero_ant) + r('Cobrado total', K.cobrado_total, 'total');
+  $('footer').textContent = `Reporte Semanal · GAMA QRO · Cierre definitivo de ${D.mes} (mes comercial ${fd(D.periodo.desde)} al ${fd(D.periodo.hasta)})`;
+  $('hdrFecha').innerHTML = `<div style="font-size:15px;font-weight:700">${D.mes}</div>Cierre de mes<br>Mes comercial: ${fd(D.periodo.desde)} al ${fd(D.periodo.hasta)}`;
+}
 </script>
 <!-- editar-tarjetas: mover/ocultar tarjetas KPI solo en esta vista; al recargar o cerrar vuelve al original (no guarda nada) -->
 <style>
